@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Idade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="date-inputs">
+            <div class="input-group">
+                <label>Dia</label>
+                <input type="number" id="day" min="1" max="31" placeholder="DD">
+                <div class="error-message" id="day-error"></div>
+                <button class="calculate-btn" onclick="calculateAge()">
+                    <img src="assets/icon-arrow.svg" alt="">
+                </button>
+            </div>
+            
+            <div class="input-group">
+                <label>Mês</label>
+                <input type="number" id="month" min="1" max="12" placeholder="MM">
+                <div class="error-message" id="month-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label>Ano</label>
+                <input type="number" id="year" placeholder="AAAA">
+                <div class="error-message" id="year-error"></div>
+            </div>
+        </div>
+
+        <div class="divider">
+            <button class="submit-btn"></button>
+        </div>
+
+        <div class="result-display">
+            <div class="result-item">
+                <span class="result-number" id="years">--</span>
+                <span class="result-label">years</span>
+            </div>
+            <div class="result-item">
+                <span class="result-number" id="months">--</span>
+                <span class="result-label">months</span>
+            </div>
+            <div class="result-item">
+                <span class="result-number" id="days">--</span>
+                <span class="result-label">days</span>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

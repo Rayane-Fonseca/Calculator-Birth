@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #fafafa;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    width: 750px;
+    height: 600px;
+    border-radius: 5% 5% 25% 5%;
+}
+
+.date-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+    width: 500px;
+    height: 100px;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 16px 12px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 900;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #854bff;
+    box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+}
+
+.error {
+    border-color: #e53e3e !important;
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+}
+
+.error-message {
+    bottom: -24px;
+    left: 0;
+    right: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #e53e3e;
+    background: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.result-display {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.result-number {
+    font-size: 80px;
+    font-weight: 800;
+    min-width: 80px;
+    text-align: center;
+    border-radius: 12px;
+    padding: 12px 8px;
+    color: #854bff;
+}
+
+.result-label {
+    font-size: 80px;
+    font-weight: 800;
+    color: #060e1b;
+}
+
+.date-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+    width: 500px;
+    height: 100px;
+    align-items: end; 
+    position: relative;
+}
+.input-group-input {
+    position: relative;
+}
+
+.input-group-input input {
+    width: 100%;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group:first-child .input-group-input {
+    padding-right: 70px;
+}
+
+.calculate-btn {
+    background: linear-gradient(135deg, #854bff, #854bff);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: absolute;
+    right: -500px;
+    top: auto;  
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calculate-btn img {
+    width: 50px;
+    height: 50px;
+}
+
+@media (max-width: 480px) {
+    .result-number {
+        font-size: 36px;
+        min-width: 60px;
+    }
+}
+/* Mensagem de aniversário discreta */
+.result-display.is-birthday {
+    position: relative;
+}
+
+.result-display.is-birthday::after {
+    content: ' Parabéns! ';
+    position: absolute;
+    top: -20px;      
+    left: 0;         
+    transform: none;
+    background: linear-gradient(135deg, #854bff, #854bff);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 2px 4px 12px rgba(107, 70, 193, 0.2);
+    animation: subtleGlow 2s ease-in-out infinite alternate;
+    z-index: 20;
+    white-space: nowrap;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  width: 600px;
+}
+
+.divider::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #dbdbdb;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+        align-items: flex-start;
+        margin-top: 20px;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        padding: 28px 24px;
+        border-radius: 28px;
+        margin: 0;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    }
+    
+    .date-inputs {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        height: auto;
+        width: 100%;
+        margin-bottom: 40px;
+    }
+    
+    /* Inputs sem labels em mobile */
+    .input-group label {
+        display: none;
+    }
+    
+    input[type="number"] {
+        font-size: 32px;
+        padding: 20px 16px;
+    }
+    
+    /* Botão junto com campo DIA */
+    .input-group:first-child {
+        position: relative;
+    }
+    
+    .input-group:first-child input {
+        padding-right: 80px;
+        padding-left: 20px;
+    }
+    
+    .calculate-btn {
+        position: absolute !important;
+        right: 4px !important;
+        bottom: 6px !important;
+        width: 56px !important;
+        height: 56px !important;
+        border-radius: 50% !important;
+    }
+    
+    .result-number, .result-label {
+        font-size: 56px;
+        padding: 8px 16px;
+        line-height: 1.1;
+    }
+    
+    .result-number {
+        min-width: 90px;
+        background: rgba(133, 75, 255, 0.12);
+    }
+    
+    .result-item {
+        gap: 16px;
+    }
+    
+    /* Remove mensagem aniversário em mobile */
+    .result-display.is-birthday::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .result-number, .result-label {
+        font-size: 36px;
+    }
+    
+    .container {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+}
